@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LEGO Temporal Search</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>LEGO Temporal Search</h1>
+      <p>スマートフォン映像の送信・領域分割テスト</p>
+    </header>
+
+    <section class="controls">
+      <label for="partId">対象部品ID（例：3039）</label>
+      <input id="partId" value="3039" inputmode="numeric" autocomplete="off">
+      <label for="accessToken">接続トークン（.env の APP_ACCESS_TOKEN）</label>
+      <input id="accessToken" type="password" autocomplete="off" placeholder="開発環境で設定した値">
+      <div class="button-row">
+        <button id="startButton">カメラ開始・接続</button>
+        <button id="stopButton" class="secondary" disabled>停止</button>
+      </div>
+      <p id="status" class="status">未接続</p>
+    </section>
+
+    <section class="preview">
+      <div class="video-wrap">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div class="stats">
+        <span>送信フレーム: <strong id="frameCount">0</strong></span>
+        <span>検出領域: <strong id="regionCount">0</strong></span>
+        <span>処理時間: <strong id="latency">-</strong></span>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>現在の実装範囲</h2>
+      <p>この初期版はカメラ映像をPCへ送り、Otsu二値化による前景領域の確認を行います。まだLEGO部品IDの識別、部品個体の追跡、遮蔽後の位置推定は行いません。</p>
+      <p>スマートフォンのカメラ利用にはHTTPSが必要です。PC上の <code>localhost</code> ではHTTPでも動作しますが、スマートフォンからPCのLANアドレスへ接続する場合はHTTPS/WSS環境を用意してください。</p>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

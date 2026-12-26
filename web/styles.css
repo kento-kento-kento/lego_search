@@ -1,0 +1,22 @@
+:root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #17212b; background: #f4f6f8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { width: min(900px, 100%); margin: 0 auto; padding: 18px; }
+header h1 { margin: 0 0 4px; font-size: 1.45rem; }
+header p { margin: 0 0 18px; color: #52606d; }
+.controls, .preview, .notes { background: #fff; border: 1px solid #d8dee5; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.controls label { display: block; font-weight: 600; margin: 8px 0 5px; }
+input { width: 100%; padding: 11px; border: 1px solid #b8c2cc; border-radius: 7px; font: inherit; }
+.button-row { display: flex; gap: 10px; margin-top: 14px; }
+button { flex: 1; border: 0; border-radius: 8px; padding: 12px; background: #1f5f8b; color: white; font: inherit; font-weight: 650; }
+button.secondary { background: #647482; }
+button:disabled { opacity: .45; }
+.status { margin: 12px 0 0; color: #43515c; overflow-wrap: anywhere; }
+.video-wrap { position: relative; width: 100%; background: #111; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; }
+video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+canvas { pointer-events: none; }
+.stats { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 12px; font-size: .94rem; }
+.notes h2 { font-size: 1.05rem; margin: 0 0 8px; }
+.notes p { line-height: 1.65; margin: 8px 0; }
+code { background: #eef1f4; border-radius: 4px; padding: 2px 4px; }
+@media (max-width: 520px) { .page { padding: 10px; } .controls, .preview, .notes { padding: 12px; } }
