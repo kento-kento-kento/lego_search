@@ -4,16 +4,16 @@ from __future__ import annotations
 import hmac
 import json
 import logging
-
-import cv2
 from pathlib import Path
 
+import cv2
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from core.frame import decode_jpeg
 from core.pipeline import process_frame
+from core.region_tracker import RegionTracker
 from server.config import settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ WEB_DIR = ROOT / "web"
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("lego-temporal-search")
 
-app = FastAPI(title="LEGO Temporal Search Prototype", version="0.1.0")
+app = FastAPI(title="LEGO Temporal Search Prototype", version="0.2.0")
 app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
 
 
@@ -32,7 +32,7 @@ async def index():
 
 @app.get("/health")
 async def health():
-    return JSONResponse({"status": "ok", "pipeline": "segmentation-preview-only"})
+    return JSONResponse({"status": "ok", "pipeline": "foreground-segmentation-and-region-tracking"})
 
 
 @app.websocket("/ws")
@@ -47,6 +47,8 @@ async def websocket_frames(websocket: WebSocket):
 
     await websocket.accept()
     pending_meta: dict = {}
+    # A separate tracker per connection prevents IDs leaking between clients.
+    tracker = RegionTracker()
     try:
         while True:
             message = await websocket.receive()
@@ -68,11 +70,11 @@ async def websocket_frames(websocket: WebSocket):
                 try:
                     frame = decode_jpeg(message["bytes"])
                     frame_id = int(pending_meta.get("frame_id", -1))
-                    result = process_frame(frame, frame_id)
+                    result = process_frame(frame, frame_id, tracker)
                     result["client_timestamp_ms"] = pending_meta.get("timestamp_ms")
                     result["target_part_id_requested"] = pending_meta.get("target_part_id")
                     await websocket.send_json(result)
-                except (ValueError, cv2.error) as exc:  # noqa: F821
+                except (ValueError, cv2.error) as exc:
                     await websocket.send_json({"type": "error", "message": str(exc)})
     except WebSocketDisconnect:
         logger.info("Phone client disconnected")

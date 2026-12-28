@@ -70,10 +70,13 @@
     ctx.lineWidth = Math.max(2, width / 400);
     ctx.font = `${Math.max(12, width / 48)}px sans-serif`;
     (data.regions || []).forEach((region, index) => {
-      ctx.strokeStyle = "#ff8c00";
-      ctx.fillStyle = "#ff8c00";
+      ctx.strokeStyle = region.tracking_status === "merged" ? "#d32f2f" : "#ff8c00";
+      ctx.fillStyle = ctx.strokeStyle;
       ctx.strokeRect(region.x, region.y, region.w, region.h);
-      ctx.fillText(`region ${index + 1}`, region.x, Math.max(16, region.y - 5));
+      const label = region.tracking_status === "merged"
+        ? `merged: ID ${region.track_ids.join(", ")}`
+        : `ID ${region.track_id ?? index + 1}`;
+      ctx.fillText(label, region.x, Math.max(16, region.y - 5));
     });
   }
 
