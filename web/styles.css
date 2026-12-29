@@ -10,6 +10,7 @@ input { width: 100%; padding: 11px; border: 1px solid #b8c2cc; border-radius: 7p
 .button-row { display: flex; gap: 10px; margin-top: 14px; }
 button { flex: 1; border: 0; border-radius: 8px; padding: 12px; background: #1f5f8b; color: white; font: inherit; font-weight: 650; }
 button.secondary { background: #647482; }
+#identifyButton { width: 100%; margin-top: 12px; }
 button:disabled { opacity: .45; }
 .status { margin: 12px 0 0; color: #43515c; overflow-wrap: anywhere; }
 .video-wrap { position: relative; width: 100%; background: #111; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; }

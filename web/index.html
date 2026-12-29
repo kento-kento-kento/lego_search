@@ -16,6 +16,8 @@
     <section class="controls">
       <label for="partId">対象部品ID（例：3039）</label>
       <input id="partId" value="3039" inputmode="numeric" autocomplete="off">
+      <button id="identifyButton" class="secondary" disabled>対象部品を認識</button>
+      <p id="targetStatus" class="status">対象部品は未指定です。</p>
       <label for="accessToken">接続トークン（.env の APP_ACCESS_TOKEN）</label>
       <input id="accessToken" type="password" autocomplete="off" placeholder="開発環境で設定した値">
       <div class="button-row">
@@ -39,7 +41,8 @@
 
     <section class="notes">
       <h2>現在の実装範囲</h2>
-      <p>この初期版はカメラ映像をPCへ送り、Otsu二値化による前景領域の確認を行います。まだLEGO部品IDの識別、部品個体の追跡、遮蔽後の位置推定は行いません。</p>
+      <p>カメラ映像から前景領域を抽出し、対象部品の認識ボタンを押すと、領域ごとの切り出し画像をBrickognize APIで照合します。認識後は対象IDを追跡対象として表示します。APIの認識結果は候補判定であり、誤認識の可能性があります。</p>
+      <p>認識時には候補領域の画像が外部サービス（Brickognize）へ送信されます。送信してよい画像だけで試験してください。</p>
       <p>スマートフォンのカメラ利用にはHTTPSが必要です。PC上の <code>localhost</code> ではHTTPでも動作しますが、スマートフォンからPCのLANアドレスへ接続する場合はHTTPS/WSS環境を用意してください。</p>
     </section>
   </main>
